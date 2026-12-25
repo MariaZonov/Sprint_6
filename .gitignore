@@ -24,3 +24,6 @@ env/
 # Coverage reports
 .coverage
 htmlcov/
+
+# Allure HTML report
+allure-report/
