@@ -3,21 +3,19 @@ import allure
 
 from pages.main_page import MainPage
 from pages.order_page import OrderPage
-from locators.main_page_locators import MainPageLocators
-from data import MAIN_PAGE_URL, ORDER_DATA
+
+from data import Urls, OrderData, ExpectedTexts
 
 
 class TestOrderPage:
     @allure.title("Успешное оформление заказа: {param_id}")
-    @pytest.mark.parametrize("order_button, order_data", [
-        (MainPageLocators.ORDER_BUTTON_TOP, ORDER_DATA[0]),
-        (MainPageLocators.ORDER_BUTTON_BOTTOM, ORDER_DATA[1])
-    ], ids=["Верхняя кнопка", "Нижняя кнопка"])
+    @pytest.mark.parametrize("order_button, order_data", [("top", OrderData.ORDER_DATA[0]),("bottom", OrderData.ORDER_DATA[1])], ids=["Верхняя кнопка", "Нижняя кнопка"])
+
     def test_successful_order(self, driver, order_button, order_data):
         main_page = MainPage(driver)
-        main_page.open(MAIN_PAGE_URL)
+        main_page.open(Urls.MAIN_PAGE_URL)
         main_page.accept_cookies()
-        main_page.click_order_button(order_button)
+        main_page.select_order_button(order_button)
 
         order_page = OrderPage(driver)
         order_page.input_first_name(order_data["first_name"])
@@ -35,5 +33,5 @@ class TestOrderPage:
         order_page.confirm_order()
 
         actual_message = order_page.get_success_message()
-        expected_message = "Заказ оформлен"
+        expected_message = ExpectedTexts.SUCCESS_MESSAGE
         assert expected_message in actual_message

@@ -14,6 +14,20 @@ class MainPage(BasePage):
         self.scroll_to_element(locator)
         self.click_element(locator)
 
+    def select_order_button(self, position):
+        if position == "top":
+            self.click_top_order_button()
+        elif position == "bottom":
+            self.click_bottom_order_button()
+        else:
+            raise ValueError(f"Неизвестная позиция кнопки: {position}")
+
+    def click_bottom_order_button(self):
+        self.click_order_button(MainPageLocators.ORDER_BUTTON_BOTTOM)
+
+    def click_top_order_button(self):
+        self.click_order_button(MainPageLocators.ORDER_BUTTON_TOP)
+
     @allure.step("Прокрутить страницу до раздела FAQ")
     def scroll_to_faq_section(self):
         self.scroll_to_element(MainPageLocators.FAQ_SECTION)
